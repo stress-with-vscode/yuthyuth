@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+    <style>
+        @media only screen and (min-width: 768px) {
+
+            /* For desktop: */
+            .col-1 {
+                width: 8.33%;
+            }
+
+            .col-2 {
+                width: 16.66%;
+            }
+
+            .col-3 {
+                width: 25%;
+            }
+
+            .col-4 {
+                width: 33.33%;
+            }
+
+            .col-5 {
+                width: 41.66%;
+            }
+
+            .col-6 {
+                width: 50%;
+            }
+
+            .col-7 {
+                width: 58.33%;
+            }
+
+            .col-8 {
+                width: 66.66%;
+            }
+
+            .col-9 {
+                width: 75%;
+            }
+
+            .col-10 {
+                width: 83.33%;
+            }
+
+            .col-11 {
+                width: 91.66%;
+            }
+
+            .col-12 {
+                width: 100%;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .row::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        [class*="col-"] {
+            float: left;
+            padding: 15px;
+        }
+
+        body {
+            background-color: #0b0e2b;
+            margin: 0;
+            font-family: sans-serif;
+            color: white;
+        }
+
+        .brand {
+            display: flex;
+            gap: 20px;
+            align-items: right;
+
+        }
+
+        .header {
+            background-color: gray;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            position: sticky;
+
+
+        }
+
+        .menu {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            padding: 1%;
+            transition: flex;
+        }
+
+        .home {
+            background-color: #0b0e2b;
+            color: white;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 0 5%;
+        }
+
+        .banner h1 {
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .img img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 10px;
+            justify-content: center;
+            float: right;
+        }
+
+        .about {
+            text-align: center;
+            color: white;
+
+        }
+
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 10px;
+            transition: flex;
+        }
+
+        .btn-view {
+            background-color: dodgerblue;
+            color: aliceblue;
+            border: 2px;
+            border-radius: 5px;
+        }
+
+        .abtme {
+            background: #1a1f63;
+            border: 1px solid #2a3275;
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            width: 85%;
+            margin: 30px auto;
+        }
+        .abtme:hover{
+            background-color: #155ec4;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(29, 114, 235, 0.4);
+        }
+            
+        .abtme p {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .abtme .dct {
+            color: aliceblue;
+            font-size: 14px;
+            font-weight: normal;
+            margin-top: 20px;
+
+        }
+
+        .pro {
+            text-align: center;
+            padding: 50px 5%;
+            padding-top: 30px;
+            background-color: #141c5a;
+        }
+
+        .product-item {
+            text-align: center;
+            background-color: #0b0e2b;
+
+        }
+
+        .product-item img {
+            width: 100%;
+            max-width: 250px;
+            transition: flex;
+
+        }
+
+        .my-skill {
+            color: aliceblue;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 20px;
+            flex-wrap: wrap;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 50px auto;
+        }
+
+        
+        .skill {
+            flex: 1;
+            min-width: 220px;
+            
+            max-width: 280px;
+            
+            background: transparent;
+            
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        
+        .titel {
+            width: 100%;
+            background-color: #1a225c;
+            
+            border: 1px solid #2a3275;
+            border-radius: 8px;
+            color: white;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            
+        }
+        .skill:hover .titel {
+            background-color: dodgerblue;
+            border-color: dodgerblue;
+            transform: translateY(-3px);
+        }
+
+        
+        .skill img {
+            width: 90%;
+            max-width: 180px;
+            height: 180px;
+            object-fit: contain;
+            display: block;
+            
+        }
+
+        .projects-grid {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+
+            flex-wrap: wrap;
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .project-card {
+            background-color: #141c5a;
+            border: 1px solid #2a3275;
+            border-radius: 12px;
+            padding: 10px;
+            flex: 1;
+            min-width: 380px;
+            max-width: 200px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        .project-card img {
+            max-width: 100%;
+            height: 250px;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin-bottom: 15px;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: dodgerblue;
+            box-shadow: 0 12px 24px rgba(30, 144, 255, 0.25);
+        }
+
+        .project-card h3 {
+            
+            color: white;
+            margin: 10px 0 5px 0;
+        }
+
+
+        .project-card p {
+            font-size: 0.95rem;
+            color: #ccd1ff;
+            margin: 0;
+        }
+
+        .contact {
+            background: #1a1f63;
+            border: 1px solid #2a3275;
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            width: 85%;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        .contact h1 {
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .email {
+            margin-bottom: 10px;
+        }
+
+        .contact .sm {
+            color: aliceblue;
+            font-size: 14px;
+            font-weight: normal;
+            margin-top: 20px;
+            background-color: dodgerblue;
+
+        }
+        .contact:hover {
+            background-color: #155ec4;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(29, 114, 235, 0.4);
+        }
+        .pj{
+            text-align: center;
+        }
+
+        footer {
+            width: 100%;
+            height: 60px;
+            background: #1a1f63;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-top: 1px solid #2a3275;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="col-6 brand">
+            <h2>Yuth</h2>
+        </div>
+        <nav class="col-3 menu">
+            <a href="#">Home</a>
+            <a href="#">Project</a>
+            <a href="#">Service</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+    <section class="row home">
+        <div class="col-6 banner">
+            <h1>Hello, Here Is Yuth</h1>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Asperiores nam quidem in culpa pariatur!
+                Nostrum, veniam, maiores quae libero in incidunt reiciendis fuga assumenda dolore eius culpa dolorum
+                ducimus id!</p>
+            <button class="btn-view">View Project</button>
+        </div>
+        <div class="col-4 img">
+            <img src="images/photo_2026-01-10_12-59-11.jpg" alt="Modern Couch">
+        </div>
+    </section>
+    <div class="row">
+        <div class="col-12 about">
+            <h1>About Me</h1>
+        </div>
+    </div>
+    <div class="row">
+        <div class="abtme">
+            <p>Full Name: KHEAN VIRAKYUTH</p>
+            <p>Gender: Male</p>
+            <p>DOB: 27 March 2008</p>
+            <p>Nation: Khmer</p>
+            <p class="dct">I Do This Project just for 5 score.</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 my-skill">
+            <h1>My Skills</h1>
+        </div>
+    </div>
+
+    <div class="skills-container">
+
+        <div class="skill">
+            <div class="titel">HTML</div>
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/066/386/005/small/the-html5-logo-with-the-number-5-in-the-center-free-png.png" alt="HTML5 Logo">
+        </div>
+
+        <div class="skill">
+            <div class="titel">CSS</div>
+            <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/css-icon.png" alt="CSS3 Logo">
+        </div>
+
+        <div class="skill">
+            <div class="titel">Bootstrap</div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Bootstrap_logo.svg/960px-Bootstrap_logo.svg.png?_=20210507000024" alt="Bootstrap Logo">
+        </div>
+
+        <div class="skill">
+            <div class="titel">JavaScript</div>
+            <img src="https://iconape.com/wp-content/png_logo_vector/javascript-logo.png" alt="JavaScript Logo">
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col-12 project">
+            <h1 class="pj">Project</h1>
+        </div>
+    </div>
+    <div class="row">
+      <div class="projects-grid">
+        <div class="col-4 project-card">
+            <img src="images/b10.jpg" alt="Pizza Graphic">
+            <h3>Project 1</h3>
+            <p>Simple portfolio website.</p>
+        </div>
+
+        <div class="col-4 project-card">
+            <img src="images/b9.jpg" alt="Coffee Break Display">
+            <h3>Project 2</h3>
+            <p>Business landing page.</p>
+        </div>
+
+        <div class="col-4 project-card">
+            <img src="images/d5.jpg" alt="Iced Coffee Poster Design">
+            <h3>Project 3</h3>
+            <p>Online shop design.</p>
+        </div>
+
+    </div>   
+    </div>
+   
+    <div class="row">
+        <div class="contact">
+            <h1>Contact Me</h1>
+            <p class="email">Email:yuthsihanouk@gmail.com</p>
+            <button class="sm">Send Massage</button>
+        </div>
+    </div>
+    <footer>
+        <p>@2026 My Footer</p>
+    </footer>
+</body>
+
+</html>
